@@ -1,0 +1,361 @@
+/* Cài đặt chung */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    transition: background-color 0.8s ease-in-out;
+}
+
+body.game-bg {
+    background-color: #fce4ec;
+}
+
+body.flash {
+    animation: screenFlash 0.3s ease-out;
+}
+
+@keyframes screenFlash {
+    from { background-color: #ffffff; }
+    to { background-color: #fff1f2; }
+}
+
+.container {
+    text-align: center;
+    background: #ffffff;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.2);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 0.8s;
+}
+.screen.active { display: block; }
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Giai đoạn 1 & 2: Mở đầu & Trêu === */
+#intro-text {
+    font-size: 1.3em;
+    color: #333;
+    min-height: 50px;
+    border-right: 3px solid #ff758c;
+    white-space: nowrap;
+    overflow: hidden;
+    margin: 20px auto;
+    width: fit-content;
+    animation: blink-caret 0.75s step-end infinite;
+}
+#intro-text.typing {
+    animation: typing 3s steps(60, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #ff758c; }
+}
+
+#intro-text.bounce {
+    animation: bounceIn 0.5s ease;
+}
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    80% { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+#intro-btn {
+    font-size: 1.4em;
+    padding: 20px 40px;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+#intro-btn:hover {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
+    40%, 60% { transform: translate3d(3px, 0, 0); }
+}
+
+#progress-bar {
+    width: 90%;
+    height: 20px;
+    background: #fce4ec;
+    border-radius: 10px;
+    margin: 20px auto;
+    overflow: hidden;
+}
+#progress-bar-inner {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff758c, #ff7eb3);
+    border-radius: 10px;
+    animation: fillProgress 2s ease-in-out forwards;
+}
+
+@keyframes fillProgress {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+/* === Giai đoạn 2.5: Info Screen (Chatbox) === */
+#info-screen .chat-container {
+    padding: 20px;
+    border: 2px dashed #f8bbd0;
+    border-radius: 15px;
+    background: #fff8f9;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.chat-bubble {
+    padding: 12px 18px;
+    border-radius: 20px;
+    max-width: 80%;
+    animation: slideIn 0.5s ease-out;
+}
+
+.chat-bubble.bot {
+    background: #fce4ec;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.chat-bubble.user-input {
+    align-self: flex-end;
+    background: #fff;
+    border: 1px solid #fce4ec;
+    width: 80%;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-top-right-radius: 5px;
+}
+
+.chat-bubble input[type="text"] {
+    border: none;
+    border-bottom: 2px solid #ff7eb3;
+    background: transparent;
+    padding: 8px 5px;
+    font-size: 1em;
+    flex-grow: 1;
+    min-width: 50px;
+}
+.chat-bubble input[type="text"]:focus {
+    outline: none;
+    border-bottom-color: #d81b60;
+}
+
+.chat-bubble button {
+    border: none;
+    background: #ff7eb3;
+    color: white;
+    font-weight: bold;
+    border-radius: 15px;
+    padding: 10px 15px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+.chat-bubble button:hover {
+    background: #d81b60;
+}
+.chat-bubble button:active {
+    transform: scale(0.95);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Giai đoạn 3: Game === */
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+.game-buttons button {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+    position: relative;
+    transition: transform 0.2s linear;
+}
+
+#heart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    margin-top: 20px;
+    border: 2px dashed #f8bbd0;
+    border-radius: 10px;
+    background: #fff8f9;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    user-select: none;
+    cursor: pointer;
+    animation: flyBezier 3s linear;
+}
+
+@keyframes flyBezier {
+    0% {
+        bottom: -30px;
+        left: var(--start-x);
+        opacity: 1;
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+    100% {
+        bottom: 300px;
+        left: var(--end-x);
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+#confetti-container, #final-confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+.confetti {
+    position: absolute;
+    top: -10px;
+    font-size: 1.2em;
+    opacity: 0;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% { top: -10%; opacity: 1; transform: rotate(0deg); }
+    100% { top: 110%; opacity: 0.5; transform: rotate(720deg); }
+}
+
+.light-explosion {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,182,193,0.5) 40%, rgba(255,105,180,0) 70%);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: explode 0.5s ease-out;
+    pointer-events: none;
+    z-index: 100;
+}
+
+@keyframes explode {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(2); opacity: 0; }
+}
+
+/* === Giai đoạn 4: Kết === */
+#final-screen {
+    animation: brighten 1.5s ease-out forwards;
+    position: relative;
+    z-index: 10;
+}
+
+#final-images {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: rgba(255,255,255,0.5);
+    transition: background-color 1s ease-in-out;
+}
+
+.final-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+.final-img.active {
+    opacity: 1;
+}
+
+.final-message {
+    font-size: 1.6em;
+    color: #d81b60;
+    line-height: 1.6;
+    animation: textGlow 2s infinite alternate;
+    position: relative;
+    z-index: 11;
+}
+
+.final-message span {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.final-message span.visible {
+    opacity: 1;
+}
+
+@keyframes brighten {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes textGlow {
+    from { text-shadow: 0 0 5px #fff, 0 0 10px #ff7eb3; }
+    to { text-shadow: 0 0 10px #fff, 0 0 20px #ff7eb3; }
+}

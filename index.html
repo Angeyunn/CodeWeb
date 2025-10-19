@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng 20/10 Em! 🌹</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="click-sound" src="click.mp3" preload="auto"></audio>
+    <audio id="pop-sound" src="pop.mp3" preload="auto"></audio>
+    <audio id="bg-music" src="music.mp3" preload="auto" loop></audio>
+
+    <div class="container">
+
+        <div id="intro-screen" class="screen active">
+            <p id="intro-text"></p> <div id="progress-bar" class="hidden">
+                <div id="progress-bar-inner"></div>
+            </div>
+            <button id="intro-btn">Bấm đi em!</button>
+        </div>
+
+        <div id="info-screen" class="screen">
+            <div class="chat-container">
+                <div class="chat-bubble bot active" id="chat-q1">
+                    <p>Cho anh biết tên em nhé?</p>
+                </div>
+                <div class="chat-bubble user-input active" id="chat-a1">
+                    <input type="text" id="info-name" placeholder="Tên của em..." autocomplete="off">
+                    <button id="send-q1">OK</button>
+                </div>
+                
+                <div class="chat-bubble bot hidden" id="chat-q2">
+                    <p>Em là gì của anh nhỉ? 😙</p>
+                </div>
+                <div class="chat-bubble user-input hidden" id="chat-a2">
+                    <input type="text" id="info-relation" placeholder="Là..." autocomplete="off">
+                    <button id="send-q2">Gửi</button>
+                </div>
+
+                <div class="chat-bubble bot hidden" id="chat-q3">
+                    <p>Sẵn sàng nhận quà chưa nào?</p>
+                </div>
+                <div class="chat-bubble user-input hidden" id="chat-a3">
+                    <button id="send-q3">Sẵn sànggg!</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <p>Bắt được trái tim là thắng nhé!</p>
+            <div class="game-buttons">
+                <button id="love-btn-1" class="dodge-btn">Anh yêu em</button>
+                <button id="love-btn-2" class="dodge-btn">Rất yêu em</button>
+            </div>
+            <div id="heart-container"></div>
+        </div>
+
+        <div id="final-screen" class="screen">
+            <div id="final-images">
+                <img id="final-img-1" src="image1.jpg" alt="Bó hoa" class="final-img">
+                <img id="final-img-2" src="image2.jpg" alt="Nụ cười" class="final-img">
+                <img id="final-img-3" src="image3.jpg" alt="Tay nắm" class="final-img">
+            </div>
+            <p id="final-message-text" class="final-message"></p>
+        </div>
+
+    </div>
+
+    <div id="confetti-container"></div>
+    <div id="final-confetti-container" class="hidden"></div> 
+
+    <script src="script.js"></script>
+</body>
+</html>
